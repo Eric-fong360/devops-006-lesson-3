@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header class="card-header">
+      <svg class="poly-bg" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,0 90,0 40,70" fill="#4fc3b0"/>
+        <polygon points="0,0 40,70 0,95" fill="#3fa8c8"/>
+        <polygon points="90,0 180,0 130,60" fill="#5b8fd6"/>
+        <polygon points="90,0 130,60 40,70" fill="#4a7fd0"/>
+        <polygon points="180,0 260,0 220,55" fill="#6a6fd8"/>
+        <polygon points="180,0 220,55 130,60" fill="#5b7fe0"/>
+        <polygon points="260,0 340,0 300,65" fill="#4d6bd6"/>
+        <polygon points="260,0 300,65 220,55" fill="#7a85e8"/>
+        <polygon points="340,0 400,0 400,70" fill="#3d5fd0"/>
+        <polygon points="340,0 400,70 300,65" fill="#5a72e0"/>
+        <polygon points="0,95 40,70 70,110 0,110" fill="#2f9bc0"/>
+        <polygon points="40,70 130,60 120,110 70,110" fill="#3b78c8"/>
+        <polygon points="130,60 220,55 200,110 120,110" fill="#4c62c8"/>
+        <polygon points="220,55 300,65 290,110 200,110" fill="#5c5fd0"/>
+        <polygon points="300,65 400,70 400,110 290,110" fill="#3f55c0"/>
+      </svg>
+      <h1>Registration Form</h1>
+    </header>
+
+    <form class="form" action="#" method="post">
+      <div class="top">
+        <div class="fields">
+          <label for="firstName">First Name :</label>
+          <input type="text" id="firstName" name="firstName" required>
+
+          <label for="lastName">Last Name :</label>
+          <input type="text" id="lastName" name="lastName" required>
+
+          <label for="idNumber">ID Number :</label>
+          <input type="text" id="idNumber" name="idNumber">
+        </div>
+
+        <label class="photo" for="photo" title="Upload photo">
+          <input type="file" id="photo" name="photo" accept="image/*">
+          <img id="photoPreview" alt="">
+          <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="30" cy="22" r="12"/>
+            <path d="M8 58c0-13 10-20 22-20s22 7 22 20z"/>
+            <path d="M48 6v10M43 11h10" stroke="#b3e2f7" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="dob">Date Of Birth :</label>
+          <input type="date" id="dob" name="dob">
+        </div>
+        <div class="col">
+          <div class="inline">
+            <label for="age">Age :</label>
+            <input type="number" id="age" name="age" min="0" max="150">
+          </div>
+          <div class="gender">
+            <label>Male <input type="radio" name="gender" value="male"><span class="box"></span></label>
+            <label>Female <input type="radio" name="gender" value="female"><span class="box"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="address">Address :</label>
+          <textarea id="address" name="address" rows="2"></textarea>
+        </div>
+        <div class="col col-end">
+          <div class="inline">
+            <label for="zip">Zip Code :</label>
+            <input type="text" id="zip" name="zip" class="short" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+
+      <label for="about">Describe Yourself:</label>
+      <textarea id="about" name="about" rows="3"></textarea>
+
+      <div class="sign">
+        <label for="sign">Sign Here :</label>
+        <input type="text" id="sign" name="sign" class="sign-box">
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+
+  <script>
+    // Photo preview
+    const photo = document.getElementById('photo');
+    const preview = document.getElementById('photoPreview');
+    photo.addEventListener('change', () => {
+      const file = photo.files[0];
+      if (!file) return;
+      preview.src = URL.createObjectURL(file);
+      preview.parentElement.classList.add('has-photo');
+    });
+
+    // Auto-calculate age from date of birth
+    const dob = document.getElementById('dob');
+    const age = document.getElementById('age');
+    dob.addEventListener('change', () => {
+      if (!dob.value) return;
+      const birth = new Date(dob.value);
+      const today = new Date();
+      let years = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) years--;
+      age.value = years >= 0 ? years : '';
+    });
+  </script>
+</body>
+</html>

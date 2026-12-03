@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ផ្ទាំងគ្រប់គ្រង · AdminAgent</title>
+    <link rel="stylesheet" href="/static/css/adminagent-tailwind.min.css">
+    <link rel="stylesheet" href="/static/css/adminagent-toast.css?v=2.1">
+    <script src="/static/js/adminagent-toast.js?v=2.1" defer></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 flex items-center justify-center p-6">
+    {% include "core/_partials/toast_messages.html" %}
+    <main class="w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-xl p-8 text-center">
+        <h1 class="text-2xl font-black text-slate-900">ផ្ទាំងគ្រប់គ្រង</h1>
+        <p class="mt-2 text-sm text-slate-500">
+            សូមស្វាគមន៍, <span class="font-bold text-blue-600">{{ user.username }}</span>
+        </p>
+        <a href="{% url 'logout' %}"
+           class="mt-6 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">
+            ចាកចេញ
+        </a>
+    </main>
+</body>
+</html>

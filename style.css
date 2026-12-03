@@ -1,0 +1,281 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --text: #1f5fa8;
+  --border: #9fdcf5;
+  --fill: #b3e2f7;
+}
+
+body {
+  font-family: "Josefin Sans", Arial, sans-serif;
+  background: #e9eef5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 15px;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(31, 95, 168, 0.15);
+  overflow: hidden;
+  border-bottom: 6px solid #3d5fd0;
+}
+
+/* ---------- Header ---------- */
+.card-header {
+  position: relative;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* jagged mountain-like bottom edge */
+  clip-path: polygon(
+    0 70%, 8% 85%, 18% 72%, 30% 92%, 40% 76%, 50% 90%,
+    60% 74%, 70% 88%, 80% 70%, 90% 86%, 100% 72%,
+    100% 0, 0 0
+  );
+}
+
+.poly-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card-header h1 {
+  position: relative;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: -18px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Form ---------- */
+.form {
+  padding: 15px 35px 30px;
+  color: var(--text);
+}
+
+label {
+  display: block;
+  font-size: 0.95rem;
+  margin: 12px 0 6px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #4a9fe0;
+  box-shadow: 0 0 0 3px rgba(74, 159, 224, 0.15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Top section: name fields + photo */
+.top {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.fields {
+  flex: 1;
+}
+
+.photo {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  /* corner brackets */
+  background:
+    linear-gradient(var(--fill), var(--fill)) top left / 14px 3px,
+    linear-gradient(var(--fill), var(--fill)) top left / 3px 14px,
+    linear-gradient(var(--fill), var(--fill)) top right / 14px 3px,
+    linear-gradient(var(--fill), var(--fill)) top right / 3px 14px,
+    linear-gradient(var(--fill), var(--fill)) bottom left / 14px 3px,
+    linear-gradient(var(--fill), var(--fill)) bottom left / 3px 14px,
+    linear-gradient(var(--fill), var(--fill)) bottom right / 14px 3px,
+    linear-gradient(var(--fill), var(--fill)) bottom right / 3px 14px;
+  background-repeat: no-repeat;
+}
+
+.photo input {
+  display: none;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  fill: var(--fill);
+}
+
+.photo img {
+  display: none;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.photo.has-photo img {
+  display: block;
+}
+
+.photo.has-photo .avatar {
+  display: none;
+}
+
+/* Two-column rows */
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+.col {
+  flex: 1;
+}
+
+.col-end {
+  display: flex;
+  align-items: flex-end;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.inline label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.inline input.short {
+  width: 70px;
+}
+
+/* Gender boxes */
+.gender {
+  display: flex;
+  gap: 15px;
+  margin-top: 8px;
+}
+
+.gender label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.gender input {
+  display: none;
+}
+
+.gender .box {
+  width: 20px;
+  height: 20px;
+  background: var(--fill);
+  border-radius: 3px;
+  position: relative;
+}
+
+.gender input:checked + .box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--text);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* Signature */
+.sign {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sign label {
+  margin: 0;
+}
+
+.sign .sign-box {
+  width: 70px;
+  height: 40px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #4fc3b0, #5b7fe0);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 420px) {
+  .form {
+    padding: 10px 20px 25px;
+  }
+  .card-header h1 {
+    font-size: 1.5rem;
+  }
+  .top {
+    gap: 15px;
+  }
+}

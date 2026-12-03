@@ -1,0 +1,9 @@
+{% if messages %}
+<div id="adminagentToastPayloads" hidden>
+    {% for message in messages %}
+    <div data-adminagent-toast
+         data-level="{{ message.tags|default:'info' }}"
+         data-message="{{ message }}"></div>
+    {% endfor %}
+</div>
+{% endif %}

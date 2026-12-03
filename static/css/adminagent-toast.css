@@ -1,0 +1,280 @@
+/* ==========================================================================
+   AdminAgent Executive Alert & Toast Notification System
+   ========================================================================== */
+
+.adminagent-toast-region {
+    position: fixed;
+    top: max(1.25rem, env(safe-area-inset-top));
+    right: max(1.25rem, env(safe-area-inset-right));
+    z-index: 2147483000;
+    display: flex;
+    width: min(27rem, calc(100vw - 2rem));
+    flex-direction: column;
+    gap: .85rem;
+    pointer-events: none;
+}
+
+.adminagent-toast {
+    --toast-color: #2563eb;
+    --toast-grad-start: #2563eb;
+    --toast-grad-end: #4f46e5;
+    --toast-shadow: rgba(37, 99, 235, 0.3);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .85rem;
+    align-items: center;
+    overflow: hidden;
+    padding: .95rem 1rem 1rem;
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.18), 0 8px 16px -6px rgba(15, 23, 42, 0.08);
+    opacity: 0;
+    transform: translate3d(1.5rem, 0, 0) scale(.96);
+    transition: opacity .28s ease, transform .34s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: auto;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.adminagent-toast[data-toast-level~="success"] {
+    --toast-color: #059669;
+    --toast-grad-start: #10b981;
+    --toast-grad-end: #0d9488;
+    --toast-shadow: rgba(16, 185, 129, 0.32);
+}
+
+.adminagent-toast[data-toast-level~="error"],
+.adminagent-toast[data-toast-level~="danger"] {
+    --toast-color: #e11d48;
+    --toast-grad-start: #f43f5e;
+    --toast-grad-end: #e11d48;
+    --toast-shadow: rgba(244, 63, 94, 0.32);
+}
+
+.adminagent-toast[data-toast-level~="warning"],
+.adminagent-toast[data-toast-level~="warn"] {
+    --toast-color: #d97706;
+    --toast-grad-start: #f59e0b;
+    --toast-grad-end: #ea580c;
+    --toast-shadow: rgba(245, 158, 11, 0.32);
+}
+
+.adminagent-toast.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.adminagent-toast.is-leaving {
+    opacity: 0;
+    transform: translate3d(1rem, 0, 0) scale(.96);
+}
+
+.adminagent-toast__icon {
+    display: inline-flex;
+    width: 2.6rem;
+    height: 2.6rem;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, var(--toast-grad-start) 0%, var(--toast-grad-end) 100%) !important;
+    box-shadow: 0 4px 12px var(--toast-shadow);
+    border-radius: .9rem;
+    flex-shrink: 0;
+}
+
+.adminagent-toast__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke-width: 2.4;
+    color: #ffffff;
+}
+
+.adminagent-toast__content {
+    min-width: 0;
+    padding-top: .05rem;
+}
+
+.adminagent-toast__title {
+    display: block;
+    margin-bottom: .15rem;
+    color: #0f172a;
+    font-size: .88rem;
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+.adminagent-toast__message {
+    margin: 0;
+    color: #475569;
+    font-size: .78rem;
+    font-weight: 550;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.adminagent-toast__close {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    background: #f1f5f9;
+    border: 0;
+    border-radius: .7rem;
+    cursor: pointer;
+    transition: all .18s ease;
+    flex-shrink: 0;
+}
+
+.adminagent-toast__close:hover {
+    color: #0f172a;
+    background: #e2e8f0;
+    transform: scale(1.05);
+}
+
+.adminagent-toast__close svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    stroke-width: 2.3;
+}
+
+.adminagent-toast__progress {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--toast-grad-start), var(--toast-grad-end));
+    opacity: .95;
+    transform-origin: left center;
+    transform: scaleX(1);
+    border-radius: 0 0 1.25rem 1.25rem;
+    pointer-events: none;
+}
+
+/* Dark Mode Toasts */
+.dark .adminagent-toast {
+    color: #f8fafc;
+    background: rgba(17, 23, 40, 0.96);
+    border-color: rgba(51, 65, 85, 0.7);
+    box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.6), 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+}
+
+.dark .adminagent-toast__title {
+    color: #ffffff;
+}
+
+.dark .adminagent-toast__message {
+    color: #cbd5e1;
+}
+
+.dark .adminagent-toast__close {
+    color: #94a3b8;
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.dark .adminagent-toast__close:hover {
+    color: #ffffff;
+    background: rgba(51, 65, 85, 0.9);
+}
+
+@keyframes adminagent-toast-countdown {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+/* ==========================================================================
+   Universal Inline Alert Banners System (Form Errors & Notices)
+   ========================================================================== */
+
+.adminagent-alert-box,
+.alert-banner-executive {
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+    padding: 1rem 1.15rem;
+    border-radius: 1rem;
+    font-size: .8125rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.adminagent-alert-danger,
+div.p-4.bg-red-50.border.border-red-200,
+div.mb-4.p-4.bg-red-50.border.border-red-200 {
+    background: rgba(254, 242, 242, 0.9) !important;
+    border: 1px solid rgba(254, 205, 211, 0.9) !important;
+    border-radius: 1.15rem !important;
+    color: #881337 !important;
+}
+
+.dark .adminagent-alert-danger,
+.dark div.p-4.bg-red-50.border.border-red-200,
+.dark div.mb-4.p-4.bg-red-50.border.border-red-200 {
+    background: rgba(76, 5, 25, 0.25) !important;
+    border-color: rgba(159, 18, 57, 0.4) !important;
+    color: #fecdd3 !important;
+}
+
+@media (max-width: 640px) {
+    .adminagent-toast-region {
+        top: max(.75rem, env(safe-area-inset-top));
+        right: .75rem;
+        left: .75rem;
+        width: auto;
+    }
+
+    .adminagent-toast {
+        padding: .85rem .85rem .95rem;
+        border-radius: 1.1rem;
+    }
+}
+
+/* ==========================================================================
+   Global Executive Modal Dialog & Loading Overlay System
+   ========================================================================== */
+
+#adminagent-global-modal-dialog {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 2147483640 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 1rem !important;
+    background: rgba(2, 6, 23, 0.75) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+#adminagent-global-loading-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 2147483645 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 1rem !important;
+    background: rgba(2, 6, 23, 0.8) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
